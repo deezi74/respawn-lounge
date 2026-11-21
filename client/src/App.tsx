@@ -5,13 +5,17 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import AuthPage from "./pages/Auth";
+import FirebaseSessionBridge from "./components/auth/FirebaseSessionBridge";
 export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster position="bottom-center" theme="dark" />
+          <FirebaseSessionBridge />
           <Switch>
+            <Route path="/auth" component={AuthPage} />
             {[
               "/",
               "/tray",

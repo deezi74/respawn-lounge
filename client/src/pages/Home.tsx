@@ -32,7 +32,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { startLogin } from "@/const";
+import { startLogin, startSignup } from "@/const";
 import {
   post,
   useData,
@@ -274,16 +274,22 @@ export default function Home() {
                 </button>
               </>
             ) : (
-              <button className="btn sign-in" onClick={startLogin}>
-                <LogIn size={17} />
-                Sign in to Respawn
-              </button>
+              <div className="member-auth-sidebar-actions">
+                <button className="btn primary" onClick={startSignup}>
+                  <Plus size={17} />
+                  Create account
+                </button>
+                <button className="btn sign-in" onClick={startLogin}>
+                  <LogIn size={17} />
+                  Sign in
+                </button>
+              </div>
             )}
           </div>
         </div>
       </aside>
       <div className="main-shell">
-        <header className="topbar">
+        <header className={`topbar ${user ? "" : "member-auth-unsigned"}`}>
           <div className="breadcrumb">
             <button
               className="icon-btn mobile-toggle"
@@ -323,10 +329,15 @@ export default function Home() {
                 />
               </Link>
             ) : (
-              <button className="text-btn" onClick={startLogin}>
-                Sign in
-                <ArrowUpRight size={15} />
-              </button>
+              <div className="member-auth-top-actions">
+                <button className="btn primary" onClick={startSignup}>
+                  Create account
+                </button>
+                <button className="btn" onClick={startLogin}>
+                  Sign in
+                  <ArrowUpRight size={15} />
+                </button>
+              </div>
             )}
           </div>
         </header>
@@ -343,12 +354,13 @@ export default function Home() {
                   best moments.
                 </h1>
                 <p>
-                  Sign in to save clips, build your Lounge, and meet your
-                  personal Gaming Sidekick.
+                  Create an account or sign in to save clips, build your Lounge,
+                  and meet your personal Gaming Sidekick. Use Google or any
+                  valid email—no Manus account needed.
                 </p>
                 <button className="btn primary" onClick={startLogin}>
                   <LogIn size={18} />
-                  Sign in with Manus
+                  Create account or sign in
                 </button>
                 <small>
                   Real accounts. Your clips stay private until you share.

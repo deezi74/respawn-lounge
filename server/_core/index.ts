@@ -13,11 +13,13 @@ import { registerSidekickRoutes } from "../features/sidekick";
 import { registerPostRoutes } from "../features/posts";
 import { registerProfileRoutes } from "../features/profiles";
 import { registerSocialRoutes } from "../features/social";
+import { registerMemberAuthRoutes } from "../features/member-auth";
 
 async function startServer() {
   const app = express();
   const server = createServer(app);
   app.disable("x-powered-by");
+  registerMemberAuthRoutes(app);
   // Video/audio uploads use bounded multipart handlers, not large JSON payloads.
   app.use(express.json({ limit: "128kb" }));
   app.use(express.urlencoded({ limit: "128kb", extended: true }));

@@ -5,6 +5,11 @@ patchedDependencies:
 overrides:
   tailwindcss>nanoid: 3.3.7
 onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
+  - "@tailwindcss/oxide"
   - esbuild
   - sharp
+# Runtime Firebase configuration is explicit; do not bake environment defaults
+# into dependency files. protobufjs postinstall only prints version warnings.
+ignoredBuiltDependencies:
+  - "@firebase/util"
+  - protobufjs
